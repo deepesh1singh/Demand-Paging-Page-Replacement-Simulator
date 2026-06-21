@@ -122,30 +122,6 @@ If `search.txt` is missing, the program **auto-generates** a sample file with:
 
 Each page also has a **16-bit `history` register** used for approximate LRU.
 
-## Architecture Diagram
-
-┌─────────────────────────────────────────────────────────────┐
-│                     search.txt (workload)                    │
-└────────────────────────────┬────────────────────────────────┘
-                             ▼
-┌─────────────────────────────────────────────────────────────┐
-│  Round-robin binary search (128 processes × 64 iterations)   │
-│  mid → page = 10 + mid/1024 → handle_memory_access()         │
-└────────────────────────────┬────────────────────────────────┘
-                             ▼
-        ┌────────────────────┴────────────────────┐
-        ▼                    ▼                    ▼
-   Page Table            FFLIST (12,288)     History registers
-   (per process)         free frames +        (approximate LRU)
-                         owner metadata
-        │                    │
-        └────────┬───────────┘
-                 ▼
-     Hit / Free frame / LRU replacement
-                 ▼
-         Per-PID statistics → stdout
-
-
 ## Design Notes
 
 - **NFFMIN threshold**: Replacement only begins when free frames reach exactly 1,000, modeling a system that keeps a reserve pool.
