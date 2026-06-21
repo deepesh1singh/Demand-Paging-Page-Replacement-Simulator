@@ -1,4 +1,4 @@
-# LA10 — Virtual Memory Simulation with Approximate LRU
+# Virtual Memory Simulation with Approximate LRU
 
 A C program that simulates multi-process virtual memory management under memory pressure. Multiple processes perform binary searches over large logical arrays; each memory access maps to a virtual page and triggers either a cache hit, a page fault with a free-frame allocation, or an **Approximate LRU** page replacement when physical memory is scarce.
 
